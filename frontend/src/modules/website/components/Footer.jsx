@@ -67,7 +67,6 @@ export default function Footer() {
                 <a key={name} href={url} target="_blank" rel="noopener noreferrer" className="link">{name[0].toUpperCase() + name.slice(1)}</a>
               ))}
             </div>
-            <Link className="credits" to="/credits">Photographs via Wikimedia Commons</Link>
           </div>
         </div>
       </div>
