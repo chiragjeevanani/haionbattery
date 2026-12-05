@@ -13,12 +13,12 @@ export const PHOTO = {
 };
 
 export const DEFAULT_SETTINGS = {
-  siteName: 'Aexto',
-  tagline: 'Inspiring Innovation',
+  siteName: 'NV Lithium OEM',
+  tagline: 'Innovate · Manufacture · Power',
   phone: '+91 00000 00000',
   whatsappNumber: '910000000000',
-  whatsappProductMessage: 'Hello Aexto, I would like a quote for {product}.',
-  whatsappGeneralMessage: 'Hello Aexto, I would like a quote for a vehicle battery.',
+  whatsappProductMessage: 'Hello NV Lithium OEM, I would like a quote for {product}.',
+  whatsappGeneralMessage: 'Hello NV Lithium OEM, I would like a quote for a vehicle battery.',
   email: '',
   address: '',
   hours: '',
@@ -52,13 +52,13 @@ export const DEFAULT_SETTINGS = {
     imageAlt: 'Rows of white battery storage containers beside a solar field',
   },
   about: {
-    heading: 'About Aexto',
-    body: 'Aexto designs and assembles lithium battery packs for electric vehicles and energy storage.\n\nEach pack is built around a choice of cells and a battery management system that suits the vehicle.',
+    heading: 'About NV Lithium OEM',
+    body: 'NV Lithium OEM designs and assembles lithium ion battery packs for electric vehicles and energy storage, as an OEM supplier.\n\nEach pack is built around a choice of cells and a battery management system that suits the vehicle.',
     image: PHOTO.terminal,
     imageAlt: 'Copper and aluminium terminals on LiFePO4 cells',
   },
   showPrices: true,
-  branding: { logoOnDark: '/logo-light.png', logoOnLight: '/logo.png', favicon: '/favicon.png' },
+  branding: { logoHeader: '/logo-header.png', logoOnDark: '/logo-light.png', logoOnLight: '/logo.png', favicon: '/favicon.png' },
   text: {
     quoteLabel: 'Get a quote',
     whatsappLabel: 'Chat on WhatsApp',
@@ -73,10 +73,10 @@ export const DEFAULT_SETTINGS = {
     productsIntro: 'Battery packs for cars, bikes, scooters, e-rickshaws and solar storage. Open one to ask for a price.',
     contactText: 'Tell us the vehicle, voltage and capacity you need. Or reach us directly.',
   },
-  footerLede: 'Lithium battery packs for electric cars, bikes, scooters, rickshaws and solar storage.',
+  footerLede: 'OEM lithium ion battery packs for electric cars, bikes, scooters, rickshaws and solar storage.',
   seo: {
-    title: 'Aexto: lithium batteries for electric vehicles',
-    description: 'LiFePO4 and NMC battery packs for electric cars, bikes, scooters, e-rickshaws and solar storage, made to your voltage and size.',
+    title: 'NV Lithium OEM: lithium ion batteries for electric vehicles',
+    description: 'OEM lithium ion battery packs for electric cars, bikes, scooters, e-rickshaws and solar storage, made to your voltage and size.',
   },
 };
 

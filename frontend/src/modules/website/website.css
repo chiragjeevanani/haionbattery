@@ -1,4 +1,4 @@
-/* Page CSS for the Aexto website. The system (tokens, grid, buttons, nav, tiles, rows, forms)
+/* Page CSS for the NV Lithium OEM website. The system (tokens, grid, buttons, nav, tiles, rows, forms)
    comes from /assets/system.css; only what is inside a visual and the kit lacks is written here. */
 
 .site-loading { min-height: 100svh; background: var(--bg); display: grid; place-items: center; padding: var(--s-6); }
@@ -7,9 +7,9 @@
 body.nav-locked { overflow: hidden; }
 
 /* The client's own logo: a transparent copy for light grounds, a reversed one for dark. */
-.nav__logo-img { display: block; height: 40px; width: auto; }
-.footer .nav__logo-img { height: 48px; }
-@media (max-width: 639px) { .nav__logo-img { height: 34px; } }
+.nav__logo .nav__logo-img { display: block; height: 42px; width: auto; }
+.nav__logo .footer__logo-img { display: block; height: 112px; width: auto; }
+@media (max-width: 639px) { .nav__logo .nav__logo-img { height: 32px; } .nav__logo .footer__logo-img { height: 92px; } }
 
 /* Inner pages grow with their content instead of holding to one screen. */
 .section.flow { height: auto; min-height: calc(100svh - var(--nav-h, 72px)); }
@@ -34,7 +34,7 @@ main > .section.flow:first-child { padding-top: calc(var(--nav, 72px) + var(--s-
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 .choice:hover span { border-color: var(--ink); }
-.choice.is-on span { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.choice.is-on span { background: var(--action); border-color: var(--action); color: var(--action-ink); }
 .choice:focus-within span { outline: 2px solid var(--action); outline-offset: 2px; }
 .builder__range { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); font: 500 var(--t-label)/1 var(--font-text); color: var(--muted); }
 .builder__range output { font: var(--display-weight) 32px/1 var(--font-display); letter-spacing: var(--display-tracking); color: var(--ink); }
@@ -43,6 +43,7 @@ main > .section.flow:first-child { padding-top: calc(var(--nav, 72px) + var(--s-
 .builder__panel {
   display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--s-5); padding: var(--s-6);
   border-radius: var(--r-lg); background: var(--p-inv-bg); color: var(--p-inv-ink); min-width: 0; min-height: 520px;
+  border: 1px solid color-mix(in oklab, var(--p-inv-ink) 12%, transparent);
 }
 .builder__stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4); margin: 0; }
 .builder__stats dt { font: 500 var(--t-label)/1 var(--font-text); color: var(--p-inv-muted); margin-bottom: var(--s-2); }
@@ -132,7 +133,7 @@ main > .section.flow:first-child { padding-top: calc(var(--nav, 72px) + var(--s-
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 .chip:hover { border-color: var(--ink); }
-.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--action); color: var(--action-ink); border-color: var(--action); }
 .search { display: flex; gap: var(--s-2); }
 .search input {
   height: 44px; width: min(320px, 60vw); padding: 0 var(--s-4); border: 1px solid var(--line); border-radius: var(--r-sm);

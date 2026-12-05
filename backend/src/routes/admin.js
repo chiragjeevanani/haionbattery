@@ -192,7 +192,7 @@ router.put('/settings', async (req, res) => {
       heading: str(obj(b.process).heading, 80),
       steps: (Array.isArray(obj(b.process).steps) ? b.process.steps : []).slice(0, 3).map(st => block(st, ['title', 'text', 'image', 'imageAlt'], { title: 60, text: 240, image: 500, imageAlt: 200 })),
     },
-    branding: filled(block(b.branding, ['logoOnDark', 'logoOnLight', 'favicon'], { logoOnDark: 500, logoOnLight: 500, favicon: 500 }), DEFAULT_SETTINGS.branding),
+    branding: filled(block(b.branding, ['logoHeader', 'logoOnDark', 'logoOnLight', 'favicon'], { logoHeader: 500, logoOnDark: 500, logoOnLight: 500, favicon: 500 }), DEFAULT_SETTINGS.branding),
     text: filled(block(b.text, Object.keys(DEFAULT_SETTINGS.text), { quoteLabel: 30, whatsappLabel: 30, seeAllLabel: 30, designerHeading: 60, designerSub: 60, rangeHeading: 60, popularHeading: 60, faqHeading: 60, closeText: 200, productsHeading: 40, productsIntro: 240, contactText: 240 }), DEFAULT_SETTINGS.text),
     statement: block(b.statement, ['heading', 'text'], { heading: 40, text: 240 }),
     closing: block(b.closing, ['image', 'imageAlt'], { image: 500, imageAlt: 200 }),

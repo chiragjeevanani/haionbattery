@@ -40,13 +40,13 @@ export default function AdminLayout() {
     <div className="admin">
       <div className="admin-top">
         <button className="a-btn a-btn--icon" type="button" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}><Menu /></button>
-        <img src={brand.logoOnLight} alt="Aexto admin" />
+        <img src={brand.logoHeader} alt="NV Lithium OEM admin" />
       </div>
       {open && <div className="admin-scrim" onClick={() => setOpen(false)} />}
       <div className="admin-shell">
         <aside className={`admin-side${open ? ' open' : ''}`} aria-label="Admin menu">
           <Link className="admin-brand" to="/admin">
-            <img src={brand.logoOnDark} alt="Aexto" />
+            <img src={brand.logoHeader} alt="NV Lithium OEM" />
             <span>Admin</span>
           </Link>
           <nav className="admin-nav">

@@ -193,9 +193,10 @@ export default function Settings() {
       {tab === 'brand' && (
         <div className="a-card a-form">
           <h2>Logo and icon</h2>
-          <p className="lede muted">Upload PNG files with a transparent background. The website header and footer are dark, so use a version that reads on dark there.</p>
-          <SingleImage label="Logo for dark backgrounds" hint="Used in the website header and footer." value={s.branding.logoOnDark} onChange={v => set('branding.logoOnDark', v)} />
-          <SingleImage label="Logo for light backgrounds" hint="Used on the admin sign-in page." value={s.branding.logoOnLight} onChange={v => set('branding.logoOnLight', v)} />
+          <p className="lede muted">Upload PNG files with a transparent background. The website is dark, so use versions that read on dark.</p>
+          <SingleImage label="Header logo" hint="A wide logo, about 5 times wider than tall. Shown at the top of every page and in the admin menu." value={s.branding.logoHeader} onChange={v => set('branding.logoHeader', v)} />
+          <SingleImage label="Footer logo" hint="The full logo with its name and tagline. Shown in the website footer." value={s.branding.logoOnDark} onChange={v => set('branding.logoOnDark', v)} />
+          <SingleImage label="Admin sign-in logo" hint="Shown on the admin sign-in page, which is light, so include a dark background." value={s.branding.logoOnLight} onChange={v => set('branding.logoOnLight', v)} />
           <SingleImage label="Browser tab icon" hint="Square, at least 64 px." value={s.branding.favicon} onChange={v => set('branding.favicon', v)} />
         </div>
       )}

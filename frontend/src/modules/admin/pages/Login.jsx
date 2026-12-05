@@ -39,7 +39,7 @@ export default function Login() {
     <div className="admin">
       <div className="a-login">
         <form className="a-login__card" onSubmit={submit} noValidate>
-          <img src={brand.logoOnLight} alt="Aexto" />
+          <img src={brand.logoOnLight} alt="NV Lithium OEM" />
           <div>
             <h1>Admin sign-in</h1>
             <p className="muted">Manage products, enquiries and the site&apos;s contact details.</p>

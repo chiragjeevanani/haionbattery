@@ -1,6 +1,6 @@
-# Aexto battery website
+# NV Lithium OEM website
 
-Website and admin panel for Aexto, a maker of lithium battery packs for electric vehicles.
+Website and admin panel for NV Lithium OEM, an OEM maker of lithium ion battery packs for electric vehicles.
 
 - `frontend/` React + Vite. Website in `src/modules/website`, admin panel in `src/modules/admin`.
 - `backend/` Express API on MongoDB, with JWT admin sign-in. Uploaded pictures are stored in the database too.

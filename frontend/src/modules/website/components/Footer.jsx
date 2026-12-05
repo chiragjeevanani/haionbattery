@@ -28,7 +28,7 @@ export default function Footer() {
           <div className="grid">
             <div className="span-4 stack-4">
               <Link className="nav__logo" to="/" aria-label={`${settings.siteName}, home`}>
-                <img className="nav__logo-img" src={settings.branding.logoOnDark} alt={settings.siteName} width="150" height="44" />
+                <img className="footer__logo-img" src={settings.branding.logoOnDark} alt={settings.siteName} width="150" height="100" />
               </Link>
               <p className="footer__lede">{settings.footerLede}</p>
             </div>

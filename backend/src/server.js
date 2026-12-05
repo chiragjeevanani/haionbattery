@@ -43,4 +43,4 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'Something went wrong on the server.' });
 });
 
-app.listen(PORT, () => console.log(`Aexto API running on http://localhost:${PORT}`));
+app.listen(PORT, () => console.log(`NV Lithium OEM API running on http://localhost:${PORT}`));
