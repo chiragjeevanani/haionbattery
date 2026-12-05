@@ -18,6 +18,8 @@ console.log(`Connected to MongoDB database "${dbName}".`);
 if (!(await isSeeded())) await seedDatabase();
 
 const app = express();
+// Behind one proxy (nginx on our own server, or the host's load balancer): read the visitor's address from it.
+app.set('trust proxy', 1);
 app.use(helmet({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
 app.use(cors({ origin: origins }));
 app.use(express.json({ limit: '1mb' }));
@@ -43,4 +45,6 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: 'Something went wrong on the server.' });
 });
 
-app.listen(PORT, () => console.log(`NV Lithium OEM API running on http://localhost:${PORT}`));
+// HOST=127.0.0.1 keeps the API reachable only through nginx on the same machine.
+const HOST = process.env.HOST || '0.0.0.0';
+app.listen(PORT, HOST, () => console.log(`NV Lithium OEM API running on http://${HOST}:${PORT}`));
