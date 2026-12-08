@@ -3,12 +3,14 @@ import { ExternalLink } from 'lucide-react'
 import { adminApi } from '../../../lib/api.js'
 import { Check, Field, Input, PageHead, SingleImage, Textarea } from '../components/ui.jsx'
 import { useToast } from '../components/toastState.js'
+import BuilderSettings from '../components/BuilderSettings.jsx'
 
 const TABS = [
   ['contact', 'Contact and WhatsApp'],
   ['home', 'Home page'],
   ['pages', 'Other pages'],
   ['text', 'Page text'],
+  ['designer', 'Pack designer'],
   ['brand', 'Logo and icon'],
   ['seo', 'Search and footer'],
 ]
@@ -173,8 +175,6 @@ export default function Settings() {
           <div className="a-card a-form">
             <h2>Home page headings</h2>
             <div className="a-grid two">
-              <Field label="Pack designer heading"><Input maxLength={60} {...text('text.designerHeading')} /></Field>
-              <Field label="Pack designer second line" hint="Shown in grey."><Input maxLength={60} {...text('text.designerSub')} /></Field>
               <Field label="Vehicle panels heading"><Input maxLength={60} {...text('text.rangeHeading')} /></Field>
               <Field label="Popular products heading"><Input maxLength={60} {...text('text.popularHeading')} /></Field>
               <Field label="Questions heading" hint="Also the title of the Questions page."><Input maxLength={60} {...text('text.faqHeading')} /></Field>
@@ -189,6 +189,8 @@ export default function Settings() {
           </div>
         </>
       )}
+
+      {tab === 'designer' && <BuilderSettings s={s} set={set} text={text} />}
 
       {tab === 'brand' && (
         <div className="a-card a-form">

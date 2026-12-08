@@ -1,28 +1,20 @@
 /*
   A pack is S cells in series (for the voltage) times P cells in parallel (for the capacity).
-  The layout is indicative: one reference cell per chemistry and plain arithmetic.
-  The final design is always confirmed with the customer.
+  The cells, choices and rounding come from the admin (Site settings → Pack designer).
+  The layout is indicative: the final design is always confirmed with the customer.
 */
-export const CHEM = {
-  lfp: { label: 'LiFePO4', cellV: 3.2, cellAh: 6, cell: '32700 cell of 6 Ah' },
-  nmc: { label: 'NMC', cellV: 3.7, cellAh: 5, cell: '21700 cell of 5 Ah' },
+const ROUND = { round: Math.round, ceil: Math.ceil, floor: Math.floor }
+// 51.2 / 3.2 is 16.000000000000004 in floating point; trim that before rounding up or down.
+const clean = x => Number(x.toFixed(6))
+const trim = (x, d = 2) => Number(x.toFixed(d))
+
+export function planPack({ v, ah, chem, seriesRounding = 'round', parallelRounding = 'ceil' }) {
+  const s = Math.max(1, (ROUND[seriesRounding] || Math.round)(clean(v / chem.cellV)))
+  const p = Math.max(1, (ROUND[parallelRounding] || Math.ceil)(clean(ah / chem.cellAh)))
+  const packV = trim(s * chem.cellV)
+  const packAh = trim(p * chem.cellAh)
+  return { s, p, cells: s * p, packV, packAh, kwh: trim((packV * packAh) / 1000), chem }
 }
 
-export const VEHICLES = [
-  { id: 'car', label: 'Car', v: 96, ah: 100, chem: 'nmc' },
-  { id: 'bike', label: 'Motorbike or scooter', v: 72, ah: 30, chem: 'nmc' },
-  { id: 'ebike', label: 'E-bike', v: 48, ah: 15, chem: 'nmc' },
-  { id: 'rickshaw', label: 'E-rickshaw', v: 48, ah: 40, chem: 'lfp' },
-  { id: 'solar', label: 'Solar storage', v: 51.2, ah: 100, chem: 'lfp' },
-]
-
-export const VOLTS = [12, 24, 36, 48, 51.2, 60, 72, 96]
-
-export function planPack({ v, ah, chem }) {
-  const c = CHEM[chem]
-  const s = Math.max(1, Math.round(v / c.cellV))
-  const p = Math.max(1, Math.ceil(ah / c.cellAh))
-  const packV = +(s * c.cellV).toFixed(1)
-  const packAh = p * c.cellAh
-  return { s, p, cells: s * p, packV, packAh, kwh: +((packV * packAh) / 1000).toFixed(2), chem: c }
-}
+/** Replaces {word} with vars.word; unknown words stay as written. */
+export const fillText = (tpl, vars) => String(tpl || '').replace(/\{(\w+)\}/g, (all, k) => (k in vars ? vars[k] : all))

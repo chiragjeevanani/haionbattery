@@ -49,21 +49,22 @@ main > .section.flow:first-child { padding-top: calc(var(--nav, 72px) + var(--s-
 .builder__stats dt { font: 500 var(--t-label)/1 var(--font-text); color: var(--p-inv-muted); margin-bottom: var(--s-2); }
 .builder__stats dd { margin: 0; font: var(--display-weight) 34px/1 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .builder__cells { container-type: size; min-height: 220px; display: grid; place-items: center; }
+.builder__toomany { margin: 0; color: var(--p-inv-muted); font-size: var(--t-body); text-align: center; }
 .cellgrid {
   --gap: 3px;
-  --cell: min(calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols)), calc((100cqh - (var(--rows) - 1) * var(--gap)) / var(--rows)), 36px);
+  --cell: min(calc((100cqw - (var(--cols) - 1) * var(--gap)) / var(--cols)), calc((100cqh - (var(--rows) - 1) * var(--gap)) / var(--rows)), var(--cell-max, 36px));
   display: grid; gap: var(--gap);
   grid-template-columns: repeat(var(--cols), var(--cell)); grid-auto-rows: var(--cell);
 }
 .cellgrid > i {
-  display: block; width: 100%; height: 100%; border-radius: 50%;
-  background: var(--p-inv-accent);
+  display: block; width: 100%; height: 100%; border-radius: var(--cell-radius, 50%);
+  background: var(--cell-color, var(--p-inv-accent));
   animation: cell-on 520ms var(--ease, cubic-bezier(.22, 1, .36, 1)) both;
   animation-delay: min(calc(var(--i) * 1.6ms), 640ms);
 }
 @keyframes cell-on {
   from { background: color-mix(in oklab, var(--p-inv-ink) 16%, transparent); transform: scale(.55); }
-  to { background: var(--p-inv-accent); transform: none; }
+  to { background: var(--cell-color, var(--p-inv-accent)); transform: none; }
 }
 .builder__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-4); }
 .builder__foot > p { margin: 0; color: var(--p-inv-muted); font-size: var(--t-body); }

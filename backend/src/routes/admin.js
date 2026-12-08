@@ -2,7 +2,7 @@ import { Router } from 'express';
 import multer from 'multer';
 import { all, one, col, snapshot, getSettings, saveSettings } from '../db.js';
 import { requireAdmin } from '../middleware/auth.js';
-import { uid, str, num, bool, strList, specList, uniqueSlug, digits } from '../utils.js';
+import { uid, str, num, bool, strList, specList, uniqueSlug, digits, slugify } from '../utils.js';
 import { DEFAULT_SETTINGS } from '../defaults.js';
 import { getMail, updateMail, publicMail, sendTestEmail } from '../mail.js';
 
@@ -162,6 +162,89 @@ const obj = (v) => (v && typeof v === 'object' ? v : {});
 const filled = (o, defaults) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v || defaults[k]]));
 const block = (v, keys, caps = {}) => Object.fromEntries(keys.map(k => [k, str(obj(v)[k], caps[k] || 600)]));
 
+/** A number inside [min, max], or the fallback. */
+const within = (v, min, max, fallback) => {
+  const n = Number(v);
+  return v !== '' && v !== null && Number.isFinite(n) && n >= min && n <= max ? n : fallback;
+};
+const oneOf = (v, list) => (list.includes(v) ? v : list[0]);
+const yes = v => (v === undefined ? true : bool(v));
+/** Gives every row a unique id: keeps a saved one, otherwise makes one from the label. */
+function withIds(rows, prefix) {
+  const seen = new Set();
+  return rows.map((r, i) => {
+    let id = (r.id || slugify(r.label) || `${prefix}-${i + 1}`).slice(0, 40);
+    while (seen.has(id)) id = `${id}-${i + 1}`;
+    seen.add(id);
+    return { ...r, id };
+  });
+}
+
+/** The pack designer: choices, cells, arithmetic, drawing and wording. */
+function cleanBuilder(v) {
+  const d = DEFAULT_SETTINGS.builder;
+  const b = obj(v);
+  const list = x => (Array.isArray(x) ? x : []);
+
+  let chemistries = withIds(
+    list(b.chemistries).slice(0, 10).map(c => ({
+      id: str(obj(c).id, 40),
+      label: str(obj(c).label, 40),
+      cellV: within(obj(c).cellV, 0.1, 100, null),
+      cellAh: within(obj(c).cellAh, 0.01, 2000, null),
+      cell: str(obj(c).cell, 100),
+    })).filter(c => c.label && c.cellV && c.cellAh),
+    'chem',
+  );
+  if (!chemistries.length) chemistries = d.chemistries;
+
+  const voltageList = typeof b.voltages === 'string' ? b.voltages.split(/[,;\s]+/).filter(Boolean) : list(b.voltages);
+  let voltages = [...new Set(voltageList.map(x => within(x, 0.1, 5000, null)).filter(Boolean))].sort((x, y) => x - y).slice(0, 24);
+  if (!voltages.length) voltages = d.voltages;
+
+  const capMin = within(b.capMin, 0.01, 100000, d.capMin);
+  let capMax = within(b.capMax, 0.01, 100000, d.capMax);
+  if (capMax <= capMin) capMax = capMin * 10;
+  const capStep = within(b.capStep, 0.01, capMax - capMin, Math.min(d.capStep, capMax - capMin));
+
+  const vehicles = withIds(
+    list(b.vehicles).slice(0, 16).map(x => ({
+      id: str(obj(x).id, 40),
+      label: str(obj(x).label, 40),
+      voltage: within(obj(x).voltage, 0.1, 5000, voltages[0]),
+      capacity: Math.min(capMax, Math.max(capMin, within(obj(x).capacity, 0.01, 100000, capMin))),
+      chemistry: chemistries.some(c => c.id === obj(x).chemistry) ? obj(x).chemistry : chemistries[0].id,
+    })).filter(x => x.label),
+    'vehicle',
+  );
+
+  return {
+    show: yes(b.show),
+    showVehicle: yes(b.showVehicle),
+    showChemistry: yes(b.showChemistry),
+    showVoltage: yes(b.showVoltage),
+    showCapacity: yes(b.showCapacity),
+    chemistries,
+    vehicles,
+    defaultVehicle: vehicles.some(x => x.id === b.defaultVehicle) ? b.defaultVehicle : vehicles[0]?.id || '',
+    voltages,
+    capMin,
+    capMax,
+    capStep,
+    seriesRounding: oneOf(b.seriesRounding, ['round', 'ceil', 'floor']),
+    parallelRounding: oneOf(b.parallelRounding, ['ceil', 'round', 'floor']),
+    layout: oneOf(b.layout, ['series-across', 'series-down']),
+    cellShape: oneOf(b.cellShape, ['round', 'rounded', 'square']),
+    cellColor: /^#[0-9a-f]{6}$/i.test(b.cellColor) ? b.cellColor : '',
+    cellGap: within(b.cellGap, 0, 12, d.cellGap),
+    maxCellSize: within(b.maxCellSize, 4, 80, d.maxCellSize),
+    maxDrawn: Math.round(within(b.maxDrawn, 1, 10000, d.maxDrawn)),
+    note: str(b.note, 300),
+    whatsappMessage: str(b.whatsappMessage, 400) || d.whatsappMessage,
+    labels: filled(block(b.labels, Object.keys(d.labels), {}), d.labels),
+  };
+}
+
 router.get('/settings', async (_req, res) => res.json(await getSettings()));
 
 router.put('/settings', async (req, res) => {
@@ -199,6 +282,8 @@ router.put('/settings', async (req, res) => {
     closing: block(b.closing, ['image', 'imageAlt'], { image: 500, imageAlt: 200 }),
     about: block(b.about, ['heading', 'body', 'image', 'imageAlt'], { heading: 80, body: 3000, image: 500, imageAlt: 200 }),
     showPrices: b.showPrices === undefined ? true : bool(b.showPrices),
+    // An older admin page that does not send the designer keeps the saved one.
+    builder: b.builder && typeof b.builder === 'object' ? cleanBuilder(b.builder) : (await getSettings()).builder,
     footerLede: str(b.footerLede, 200),
     seo: block(b.seo, ['title', 'description'], { title: 90, description: 200 }),
   };

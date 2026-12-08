@@ -222,3 +222,8 @@ a.stat:hover { border-color: #b9b9b5; }
    red buttons dark and the delete buttons grey. */
 .admin .a-btn--primary, .admin a.a-btn--primary { color: var(--a-accent-ink); }
 .admin .a-btn--danger, .admin a.a-btn--danger { color: var(--a-error); }
+
+/* Editable rows (pack designer) */
+.a-rows { min-width: 720px; }
+.a-rows td { padding: 8px 10px; }
+.a-rows .a-input, .a-rows .a-select { min-width: 90px; }

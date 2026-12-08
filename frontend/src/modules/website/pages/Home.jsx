@@ -32,7 +32,8 @@ function Hero() {
 }
 
 function Designer() {
-  const { text } = useSite().settings
+  const { text, builder } = useSite().settings
+  if (!builder?.show) return null
   return (
     <section className="section ground-surface" id="designer" aria-labelledby="designer-h">
       <div className="wrap">
