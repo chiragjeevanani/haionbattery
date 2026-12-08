@@ -4,6 +4,7 @@ import { all, one, col, snapshot, getSettings, saveSettings } from '../db.js';
 import { requireAdmin } from '../middleware/auth.js';
 import { uid, str, num, bool, strList, specList, uniqueSlug, digits } from '../utils.js';
 import { DEFAULT_SETTINGS } from '../defaults.js';
+import { getMail, updateMail, publicMail, sendTestEmail } from '../mail.js';
 
 const router = Router();
 router.use(requireAdmin);
@@ -222,6 +223,27 @@ router.delete('/enquiries/:id', async (req, res) => {
   const r = await col('enquiries').deleteOne({ id: req.params.id });
   if (!r.deletedCount) return res.status(404).json({ error: 'Not found.' });
   res.json({ ok: true });
+});
+
+/* ------------------------------------------------------------ enquiry emails (SMTP) */
+router.get('/mail', async (_req, res) => res.json(publicMail(await getMail())));
+
+router.put('/mail', async (req, res) => {
+  try {
+    res.json(publicMail(await updateMail(req.body)));
+  } catch (e) {
+    if (!e.fields) throw e;
+    res.status(400).json({ error: e.message, fields: e.fields });
+  }
+});
+
+router.post('/mail/test', async (req, res) => {
+  try {
+    await sendTestEmail(str(req.body?.to, 200));
+    res.json({ ok: true });
+  } catch (e) {
+    res.status(400).json({ error: e.message });
+  }
 });
 
 export default router;

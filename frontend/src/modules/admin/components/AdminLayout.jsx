@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Navigate, Outlet, useLocation } from 'react-router-dom'
-import { ExternalLink, HelpCircle, Inbox, LayoutDashboard, LogOut, Menu, Package, Settings, Tags, UserCog } from 'lucide-react'
+import { ExternalLink, HelpCircle, Inbox, LayoutDashboard, LogOut, Mail, Menu, Package, Settings, Tags, UserCog } from 'lucide-react'
 import { adminApi } from '../../../lib/api.js'
 import { useAuth } from './authState.js'
 import useKitOff from './useKitOff.js'
@@ -14,6 +14,7 @@ const items = [
   { to: '/admin/enquiries', label: 'Enquiries', icon: Inbox, badge: true },
   { to: '/admin/settings', label: 'Site settings', icon: Settings },
   { to: '/admin/faqs', label: 'Questions', icon: HelpCircle },
+  { to: '/admin/emails', label: 'Emails', icon: Mail },
   { to: '/admin/account', label: 'Account', icon: UserCog },
 ]
 

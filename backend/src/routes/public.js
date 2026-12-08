@@ -2,6 +2,7 @@ import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import { all, col, getSettings } from '../db.js';
 import { uid, str } from '../utils.js';
+import { sendEnquiryEmails } from '../mail.js';
 
 const router = Router();
 
@@ -71,7 +72,7 @@ router.post('/enquiries', enquiryLimiter, async (req, res) => {
   if (phone && phone.replace(/\D/g, '').length < 7) errors.phone = 'Write a phone number with at least 7 digits.';
   if (Object.keys(errors).length) return res.status(400).json({ error: 'Check the highlighted fields.', fields: errors });
 
-  await col('enquiries').insertOne({
+  const enquiry = {
     id: uid(),
     type: ['quote', 'custom', 'contact'].includes(b.type) ? b.type : 'contact',
     name, phone, email, message,
@@ -82,8 +83,10 @@ router.post('/enquiries', enquiryLimiter, async (req, res) => {
     status: 'new',
     notes: '',
     createdAt: new Date().toISOString(),
-  });
+  };
+  await col('enquiries').insertOne({ ...enquiry });
   res.status(201).json({ ok: true });
+  sendEnquiryEmails(enquiry); // after replying, so a slow mail server never delays the visitor
 });
 
 export default router;

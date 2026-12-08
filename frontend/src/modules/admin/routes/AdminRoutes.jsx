@@ -11,6 +11,7 @@ import Enquiries from '../pages/Enquiries.jsx'
 import Settings from '../pages/Settings.jsx'
 import Faqs from '../pages/Faqs.jsx'
 import Account from '../pages/Account.jsx'
+import Emails from '../pages/Emails.jsx'
 
 export default function AdminRoutes() {
   return (
@@ -27,6 +28,7 @@ export default function AdminRoutes() {
             <Route path="enquiries" element={<Enquiries />} />
             <Route path="settings" element={<Settings />} />
             <Route path="faqs" element={<Faqs />} />
+            <Route path="emails" element={<Emails />} />
             <Route path="account" element={<Account />} />
           </Route>
         </Routes>
